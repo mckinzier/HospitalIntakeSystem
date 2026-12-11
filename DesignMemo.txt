@@ -1,0 +1,25 @@
+Design Memo
+Why is a tree appropriate for the doctor structure?
+When might a software engineer use preorder, inorder, or postorder traversals?
+How do heaps help simulate real-time systems like emergency intake?
+
+A tree is appropriate for the doctor structure because it make it possible to represent 
+relationships between doctors and move through that hierarchy using tree traversals. Each 
+doctor can have a left and right child which would llow doctors to be organized into a structure
+
+A software engineer would use preorder, inorder, and postorder traversals depending on how they need to 
+access data. Preorder vists the root and then the left and right children and so might be used when an 
+ineer needs to copy or save a tree. Inorder starts with the left child, then the root, and then the right 
+child. It would be used when you need to access data in a sorted order. Postorder visits the left and 
+right children before the root. This would be used if you neeed to delete a tree given that children are 
+processed before the parent.
+
+Heaps help simulate real-time systems like emergency intake because they prganize patients based on urgency
+rather than the order they arrived. In a real world situation, doctors would treat the patient that is actively
+bleeding out before the patient with a broken appendage, regardless of the order of arrival. The scale of urgency
+is as followed:
+    - 1 = most urgent therefore highest priority
+    - 10 = least urgent therefore lowest priority
+The min_heap keeps the patient with the lowest urgency number (1) at the root since they have highest priority. 
+When another patient is added, heapify_up moves that patient into the correct order to meet min-heap rules. When
+a patient is removed, heapify_down moves thing down until min-heap rules are met as well.
